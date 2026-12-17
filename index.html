@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Help us build PePo's next home | Panethnic Pourovers</title>
+  <meta name="description" content="Help Panethnic Pourovers raise $50,000 to renovate and build out a free, ADA-accessible community space in Quincy." />
+  <link rel="icon" href="gallery/logo.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (no build step needed) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+
+  <style type="text/tailwindcss">
+    /* =========================================================
+       THEME TOKENS — edit these to restyle the whole page.
+       Each token becomes a Tailwind class, e.g.
+         --color-ink        -> text-ink, bg-ink, border-ink
+         --font-heading     -> font-heading
+         --container-page   -> max-w-page
+         --radius-card      -> rounded-card
+       ========================================================= */
+    @theme {
+      /* Colors */
+      --color-background: #FFCC00;  /* page background */
+      --color-ink: #333333;         /* all text + headings */
+      --color-surface: #FFF6CC;     /* cards, accordion panels */
+      --color-on-ink: #FFCC00;      /* text that sits on an ink background (buttons) */
+
+      /* Fonts */
+      --font-heading: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-body: "Merriweather", ui-serif, Georgia, serif;
+
+      /* Layout */
+      --container-page: 1200px;     /* max content width on desktop */
+
+      /* Shapes */
+      --radius-card: 1rem;
+      --radius-button: 9999px;
+    }
+
+    /* Base styles applied everywhere */
+    @layer base {
+      body {
+        @apply bg-background text-ink font-body leading-relaxed;
+      }
+      h1, h2, h3, h4 {
+        @apply font-heading text-ink font-bold leading-tight;
+      }
+      a {
+        @apply underline underline-offset-2;
+      }
+    }
+
+    /* Reusable pieces */
+    @layer components {
+      .container-page {
+        @apply mx-auto w-full max-w-page px-5 md:px-8;
+      }
+      .btn {
+        @apply inline-block rounded-button bg-ink px-7 py-3 font-heading text-lg font-bold text-on-ink no-underline transition hover:opacity-85;
+      }
+      .section {
+        @apply py-14 md:py-20;
+      }
+      .section-title {
+        @apply mb-6 text-3xl md:text-4xl;
+      }
+      .photo {
+        @apply w-full rounded-card object-cover object-center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ============ HEADER ============ -->
+  <header class="container-page flex items-center justify-between gap-4 py-5">
+    <a href="https://panethnicpourovers.org" class="no-underline">
+      <img src="gallery/logo.svg" alt="Panethnic Pourovers" class="h-12 w-auto md:h-16" />
+    </a>
+    <a href="https://www.zeffy.com/en-US/donation-form/community-space-campaign" class="btn hidden text-base sm:inline-block">Donate</a>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="container-page section pt-8 md:pt-12">
+      <div class="max-w-3xl">
+        <h1 class="text-4xl md:text-6xl">Help us build PePo’s next home!</h1>
+        <p class="mt-6 text-lg">
+          Our lease ends this spring, and we’re moving to a new, ADA-accessible space in the Quincy and Greater Boston community. Help us raise $50,000 to renovate and build out a free, barrier-free third space for AAPI, BIPOC, immigrant, and LGBTQIA+ neighbors.
+        </p>
+
+        <!-- Progress: numbers are set at the top of script.js -->
+        <div class="mt-8 rounded-card bg-surface p-6">
+          <p class="font-heading text-2xl font-bold">
+            $<span data-raised>0</span> raised <span class="font-medium">of $<span data-goal>50,000</span> goal</span>
+          </p>
+          <div class="mt-3 h-4 w-full overflow-hidden rounded-button bg-ink/15" role="progressbar" aria-label="Fundraising progress" aria-valuemin="0" aria-valuemax="100" data-progress>
+            <div class="h-full rounded-button bg-ink transition-all duration-700" style="width: 0%" data-progress-bar></div>
+          </div>
+          <p class="mt-3 font-heading"><span data-donors>0</span> community donors</p>
+        </div>
+
+        <a href="https://www.zeffy.com/en-US/donation-form/community-space-campaign" class="btn mt-8">Donate to the New Space</a>
+      </div>
+    </section>
+
+    <!-- ============ A NEW CHAPTER ============ -->
+    <section class="container-page section">
+      <h2 class="section-title">A new chapter</h2>
+      <p class="max-w-3xl">
+        For the past three years, our bright yellow door on West Squantum Street has been more than a storefront. It’s been a third space, a food pantry, a library, a cultural center, and a safe haven.
+      </p>
+      <img src="gallery/storefront.JPG" alt="PePo’s bright yellow storefront on West Squantum Street" class="photo my-10 aspect-[3/2]" loading="lazy" />
+      <div class="max-w-3xl space-y-5">
+        <p>
+          Panethnic Pourovers (PePo) started in 2023 with a simple belief: humans were never meant to exist only in transactional spaces. In a city where 40% of residents are Asian and 40% are immigrants: yet free, culturally affirming third spaces are nearly nonexistent.
+        </p>
+        <p>
+          This spring, our current lease comes to an end. Instead of closing our doors, we are taking a leap forward into a new, ADA-accessible space that can hold even more of our community’s joy, mutual aid, art, and organizing. Because we refuse to water down our values for corporate funders, we’ve always been powered by everyday people showing up for one another. Now, we’re asking our community to help us raise $50,000 to plan, renovate, and build out our next home.
+        </p>
+      </div>
+      <img src="gallery/community-image.jpg" alt="Community members gathered at PePo" class="photo mt-10 aspect-[4/3]" loading="lazy" />
+    </section>
+
+    <!-- ============ WHAT YOUR SUPPORT DOES ============ -->
+    <!--
+      Accordion carousel: each <details> is one item.
+      data-image = the photo shown when that item is open.
+      To add an item, copy a <details> block. To change a photo, change data-image.
+    -->
+    <section class="container-page section">
+      <h2 class="section-title">What your support does</h2>
+      <p class="mb-10 max-w-3xl">Every year, thousands of individuals pass through PePo’s doors and programs. Here is what your support keeps free and open to everyone:</p>
+
+      <div class="accordion-carousel grid items-start gap-8 md:grid-cols-2">
+        <div class="relative aspect-[4/3] overflow-hidden rounded-card bg-surface" data-carousel-images></div>
+        <div class="divide-y divide-ink/25 border-y border-ink/25">
+          <details name="support" data-image="gallery/space.jpg" data-alt="People coworking and relaxing in PePo’s space">
+            <summary class="cursor-pointer py-4 font-heading text-xl font-bold">A Free Daily Third Space</summary>
+            <p class="pb-5">A welcoming spot to cowork, study, make a cup of tea or coffee, or decompress; with no purchase ever required.</p>
+          </details>
+          <details name="support" data-image="gallery/umass.jpeg" data-alt="Students hanging out and studying at PePo">
+            <summary class="cursor-pointer py-4 font-heading text-xl font-bold">After-School Haven for Local Youth</summary>
+            <p class="pb-5">A safe place for Quincy K-12 students to hang out and get free hot meals and snacks while their parents work late shifts, as well as local college kids who are looking for a place to study.</p>
+          </details>
+          <details name="support" data-image="gallery/food.jpg" data-alt="Free groceries and supplies in PePo’s food pantry">
+            <summary class="cursor-pointer py-4 font-heading text-xl font-bold">Food Pantry &amp; Harm Reduction</summary>
+            <p class="pb-5">Free non-perishable groceries, toiletries, period products, contraceptives, Narcan, and fentanyl test strips with no questions asked.</p>
+          </details>
+          <details name="support" data-image="gallery/library.jpg" data-alt="Bookshelves in PePo’s decolonized library">
+            <summary class="cursor-pointer py-4 font-heading text-xl font-bold">Decolonized Library</summary>
+            <p class="pb-5">Curated books and zines centering AAPI, BIPOC, and queer voices, plus free Wi-Fi, computers, and printing.</p>
+          </details>
+          <details name="support" data-image="gallery/activity.jpg" data-alt="A community event at PePo">
+            <summary class="cursor-pointer py-4 font-heading text-xl font-bold">Community Events</summary>
+            <p class="pb-5">Small Business Pop-ups, Boston Cantonese Club, community markets, and fiscal sponsorship for five grassroots initiatives including Lucky Knot Arts, Gauz for Life, and BIBIM Together.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHERE YOUR MONEY GOES ============ -->
+    <section class="container-page section">
+      <h2 class="section-title">Where your money goes</h2>
+      <p class="mb-10 max-w-3xl">We believe in radical transparency. Because PePo is 100% volunteer-run with zero paid staff, none of this campaign goes toward executive salaries. Your contributions directly fund our transition, planning, and renovations for the new space, including:</p>
+
+      <div class="accordion-carousel grid items-start gap-8 md:grid-cols-2">
+        <div class="relative aspect-[4/3] overflow-hidden rounded-card bg-surface" data-carousel-images></div>
+        <div class="divide-y divide-ink/25 border-y border-ink/25">
+          <details name="funds" data-image="gallery/reading.jpg" data-alt="Community members reading at PePo">
+            <summary class="cursor-pointer py-4 font-heading text-xl font-bold">ADA Accessibility Upgrades</summary>
+            <p class="pb-5">Building a truly accessible entrance, restrooms, and layout so disabled and mobility-aid-using community members can navigate the space with ease.</p>
+          </details>
+          <details name="funds" data-image="gallery/community-events-2.jpg" data-alt="A community food event at PePo">
+            <summary class="cursor-pointer py-4 font-heading text-xl font-bold">Community Kitchen &amp; Pantry Buildout</summary>
+            <p class="pb-5">Renovating and equipping our self-service kitchen, open-access food pantry, and pop-up incubator space for small local food businesses.</p>
+          </details>
+          <details name="funds" data-image="gallery/kitchen.jpg" data-alt="PePo’s gathering space">
+            <summary class="cursor-pointer py-4 font-heading text-xl font-bold">Library &amp; Gathering Space Renovations</summary>
+            <p class="pb-5">Shelving, lighting, flooring, and flexible seating for our lending library, workshops, book clubs, and quiet coworking hours.</p>
+          </details>
+          <details name="funds" data-image="gallery/community-events.JPG" data-alt="Volunteers at a PePo community event">
+            <summary class="cursor-pointer py-4 font-heading text-xl font-bold">Design, Permits &amp; Transition Costs</summary>
+            <p class="pb-5">Architectural/accessibility planning, safety upgrades, moving logistics, and the unglamorous behind-the-scenes work required to open our doors safely this spring.</p>
+          </details>
+        </div>
+      </div>
+
+      <p class="mt-12 max-w-3xl text-lg italic">
+        In a moment when marginalized communities are facing rising costs, isolation, and systemic attacks, having a free, safe place to gather isn’t a luxury; instead, it’s survival. Thank you for believing in radical love, mutual aid, and a better future for our community.
+      </p>
+    </section>
+
+    <!-- ============ WHY THIS MATTERS ============ -->
+    <section class="container-page section">
+      <h2 class="section-title">Why this matters</h2>
+      <p class="mb-10 max-w-3xl">We don’t measure our impact in corporate spreadsheets, but rather we measure it in the neighbors who find safety, warm meals, and belonging here. Hear directly from the people who make PePo what it is.</p>
+
+      <!-- TESTIMONIALS: replace the placeholder text below. Copy a <figure> to add more. -->
+      <div class="grid gap-6 md:grid-cols-3">
+        <figure class="rounded-card bg-surface p-6">
+          <blockquote>“Testimonial quote goes here.”</blockquote>
+          <figcaption class="mt-4 font-heading font-bold">— Name, role</figcaption>
+        </figure>
+        <figure class="rounded-card bg-surface p-6">
+          <blockquote>“Testimonial quote goes here.”</blockquote>
+          <figcaption class="mt-4 font-heading font-bold">— Name, role</figcaption>
+        </figure>
+        <figure class="rounded-card bg-surface p-6">
+          <blockquote>“Testimonial quote goes here.”</blockquote>
+          <figcaption class="mt-4 font-heading font-bold">— Name, role</figcaption>
+        </figure>
+      </div>
+
+      <div class="mt-14 max-w-3xl">
+        <h3 class="mb-4 text-2xl">Can’t donate right now? You can still help us move:</h3>
+        <ul class="list-disc space-y-3 pl-6">
+          <li>Share this page with your group chats, coworkers, and social feeds.</li>
+          <li>Check for employer donation matching. Many companies will double your gift to a 501(c)(3) nonprofit.</li>
+          <li>Donate skills or materials! Are you a tradesperson, contractor, designer, or have building supplies to share? Email us at <a href="mailto:hello@panethnicpourovers.org">hello@panethnicpourovers.org</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="container-page section">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="max-w-3xl divide-y divide-ink/25 border-y border-ink/25">
+        <details>
+          <summary class="cursor-pointer py-4 font-heading text-xl font-bold">Are donations tax-deductible?</summary>
+          <p class="pb-5">Yes! Panethnic Pourovers Inc. is a federally recognized 501(c)(3) nonprofit organization (EIN: 92-2331929). All donations are tax-deductible to the extent allowed by law.</p>
+        </details>
+        <details>
+          <summary class="cursor-pointer py-4 font-heading text-xl font-bold">Where is the new space located?</summary>
+          <p class="pb-5">We are staying rooted in the Quincy area to continue serving our local neighbors. We’ll share the exact address and opening timeline as soon as our lease is finalized.</p>
+        </details>
+        <details>
+          <summary class="cursor-pointer py-4 font-heading text-xl font-bold">What happens if you raise more than $50,000?</summary>
+          <p class="pb-5">Any funds raised above our $50,000 goal will go directly toward expanding our open hours, stocking our free food pantry and harm reduction supplies, and stabilizing rent in our new home.</p>
+        </details>
+        <details>
+          <summary class="cursor-pointer py-4 font-heading text-xl font-bold">Who runs Panethnic Pourovers?</summary>
+          <p class="pb-5">We are a volunteer-run organization that is collectively run by everyday community members. It’s important to us that our leadership is reflecting the exact communities we serve.</p>
+        </details>
+      </div>
+
+      <img src="gallery/storytime.jpg" alt="Storytime at PePo" class="photo mt-14 aspect-[4/3]" loading="lazy" />
+
+      <div class="mt-10 text-center">
+        <a href="https://www.zeffy.com/en-US/donation-form/community-space-campaign" class="btn">Donate to the New Space</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-ink/25">
+    <div class="container-page py-10 text-sm">
+      <img src="gallery/logo.svg" alt="Panethnic Pourovers" class="mb-4 h-10 w-auto" />
+      <p class="max-w-3xl">
+        Panethnic Pourovers Inc. is a federally recognized 501(c)(3) nonprofit (EIN: 92-2331929). Questions about sponsorships, in-kind donations, or employer matches? Reach out to <a href="mailto:hello@panethnicpourovers.org">hello@panethnicpourovers.org</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

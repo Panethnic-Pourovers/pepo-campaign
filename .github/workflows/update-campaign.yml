@@ -1,0 +1,39 @@
+# Pulls the latest totals from Zeffy every 15 minutes and commits campaign.json.
+# Setup: in GitHub, go to Settings → Secrets and variables → Actions →
+# New repository secret, name it ZEFFY_API_KEY, and paste your Zeffy API key.
+name: Update campaign totals
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: # lets you run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-campaign
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch totals from Zeffy
+        run: node scripts/update-campaign.mjs
+        env:
+          ZEFFY_API_KEY: ${{ secrets.ZEFFY_API_KEY }}
+          ZEFFY_CAMPAIGN_ID: 7ec4a71b-fd1a-444b-9c57-28e09aa107a3
+
+      - name: Commit if totals changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add campaign.json
+          git diff --cached --quiet || (git commit -m "Update campaign totals" && git push)

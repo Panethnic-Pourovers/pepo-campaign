@@ -1,0 +1,5 @@
+# Never commit secrets
+access.md
+.env
+
+.DS_Store
